@@ -1,181 +1,258 @@
 
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FILM+">
 <title>FILM+ | Your Cinema</title>
+
 <style>
 :root{
- --bg:#090810;--panel:#151321;--purple:#9868ef;
- --gold:#c9a75b;--muted:#aaa4b7;--line:#30283d;
+ --bg:#090810;--panel:#151321;--panel2:#1d192b;
+ --purple:#9868ef;--gold:#c9a75b;--muted:#aaa4b7;
+ --line:#30283d;--green:#65c99a;--red:#e77b88;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  margin:0;background:var(--bg);color:#fff;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
 header{
  position:sticky;top:0;z-index:20;
  display:flex;align-items:center;justify-content:space-between;
- padding:15px 20px;background:#090810ed;
- border-bottom:1px solid var(--line);backdrop-filter:blur(15px);
+ padding:13px 19px;background:#090810ed;
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(16px);
 }
 .logo{font-size:29px;font-weight:950;letter-spacing:-1.5px}
 .logo span{color:var(--gold)}
-.header-label{font-size:10px;letter-spacing:2px;color:var(--gold)}
-main{max-width:1100px;margin:auto;padding:16px 17px 100px}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-label{font-size:9px;letter-spacing:2px;color:var(--gold)}
+main{max-width:1150px;margin:auto;padding:16px 16px 105px}
 .hero{
- min-height:390px;border-radius:22px;overflow:hidden;
+ min-height:370px;border-radius:22px;overflow:hidden;
  position:relative;display:flex;align-items:flex-end;
- padding:27px 22px;
+ padding:25px 22px;
  background:
- linear-gradient(0deg,#090810 0%,#09081099 40%,transparent 100%),
+ linear-gradient(0deg,#090810 0%,#09081099 45%,transparent 100%),
  linear-gradient(120deg,#171020,#483064 55%,#16101f);
  border:1px solid #49365c;
 }
 .hero:before{
  content:"";position:absolute;inset:0;
- background-image:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200");
- background-size:cover;background-position:center;
- opacity:.30;
+ background:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200") center/cover;
+ opacity:.3;
 }
-.hero-content{position:relative;z-index:1;max-width:550px}
+.hero-content{position:relative;z-index:1;max-width:560px}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:900}
-.hero h1{font-size:43px;line-height:1.02;margin:13px 0}
-.hero p{font-size:14px;color:#d4cedc;line-height:1.6;max-width:420px}
+.hero h1{font-size:clamp(38px,8vw,60px);line-height:1.02;margin:13px 0}
+.hero p{font-size:14px;color:#d4cedc;line-height:1.6;max-width:440px}
 .gold-btn{
  border:0;border-radius:12px;padding:14px 19px;
  color:#17111c;background:linear-gradient(120deg,#e6ca82,#b18a43);
  font-weight:900;font-size:12px;
 }
+.secondary-btn{
+ border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+ background:var(--panel);color:white;font-weight:750;font-size:12px;
+}
 .section-head{
  display:flex;justify-content:space-between;align-items:center;
- margin:30px 0 15px;
+ gap:10px;margin:29px 0 14px;
 }
 h2{font-size:20px;margin:0}
-.section-head small{font-size:10px;color:var(--gold);letter-spacing:1px}
+.section-head small{font-size:9px;color:var(--gold);letter-spacing:1px}
 .search{
  width:100%;padding:15px 17px;background:var(--panel);
- border:1px solid var(--line);border-radius:13px;
- color:white;outline:none;
+ border:1px solid var(--line);border-radius:13px;color:white;outline:none;
 }
 .search:focus{border-color:var(--purple)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 5px}
+.tabs::-webkit-scrollbar{display:none}
 .tab{
  flex-shrink:0;border:1px solid var(--line);background:var(--panel);
- color:#c4bdce;border-radius:30px;padding:10px 16px;font-size:12px;
+ color:#c4bdce;border-radius:30px;padding:10px 15px;font-size:12px;
 }
 .tab.active{background:#392755;border-color:var(--purple);color:white}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.filters{display:flex;gap:8px;align-items:center;margin:8px 0 15px}
+.filters select{
+ min-width:0;flex:1;background:var(--panel);color:white;
+ border:1px solid var(--line);border-radius:10px;padding:11px;font-size:11px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .movie{
  overflow:hidden;border-radius:15px;background:var(--panel);
- border:1px solid #292337;cursor:pointer;min-width:0;
+ border:1px solid #292337;min-width:0;
  transition:transform .2s,border-color .2s;
 }
 .movie:active{transform:scale(.97)}
 .poster{
- height:190px;position:relative;overflow:hidden;
- display:flex;align-items:flex-end;padding:13px;
+ height:205px;position:relative;overflow:hidden;
+ display:flex;align-items:flex-end;padding:12px;
  background:linear-gradient(145deg,#39254f,#11101a);
 }
-.poster img{
- position:absolute;inset:0;width:100%;height:100%;
- object-fit:cover;
-}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .poster:after{
  content:"";position:absolute;inset:0;
  background:linear-gradient(0deg,#090810 0%,transparent 80%);
+ pointer-events:none;
 }
 .poster-title{
- position:relative;z-index:2;font-weight:950;
- font-size:19px;text-shadow:0 2px 8px #000;
+ position:relative;z-index:2;font-weight:950;font-size:17px;
+ text-shadow:0 2px 8px #000;
 }
 .poster-tag{
- position:absolute;top:10px;left:10px;z-index:3;
- background:#0c0914d9;color:var(--gold);
- border:1px solid #a68a4d66;border-radius:5px;
- padding:5px 7px;font-size:8px;letter-spacing:1px;
+ position:absolute;top:9px;left:9px;z-index:3;
+ background:#0c0914e8;color:var(--gold);border:1px solid #a68a4d66;
+ border-radius:5px;padding:5px 7px;font-size:8px;letter-spacing:1px;
 }
-.fallback{
- position:absolute;inset:0;display:flex;align-items:center;
- justify-content:center;flex-direction:column;
- background:radial-gradient(circle at 50% 30%,#71502b,#231a20 60%,#0d0b12);
+.card-heart{
+ position:absolute;top:8px;right:8px;z-index:4;
+ width:34px;height:34px;border-radius:50%;
+ border:1px solid #ffffff44;background:#0c0914d9;color:white;font-size:17px;
 }
-.fallback strong{font-size:42px;color:#f5cf54;text-shadow:0 3px 12px #000}
-.fallback span{font-size:10px;letter-spacing:3px;color:#e5c779;margin-top:8px}
-.movie-info{padding:12px}
-.movie-info h3{margin:0 0 5px;font-size:14px}
-.movie-info p{margin:0;color:var(--muted);font-size:11px}
+.card-heart.on{color:#ff8297}
+.movie-info{padding:11px}
+.movie-info h3{margin:0 0 5px;font-size:13px;line-height:1.35}
+.movie-info p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.rating{color:var(--gold)!important;margin-top:5px!important}
+.empty{
+ grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);
+ background:var(--panel);border-radius:14px;
+}
+.status{
+ color:var(--muted);font-size:11px;line-height:1.5;margin:12px 0;
+}
+.load-more{display:flex;justify-content:center;margin:22px 0}
+.goal-panel{
+ background:linear-gradient(145deg,#21182e,#151321);
+ border:1px solid #49365c;border-radius:19px;padding:17px;
+}
+.goal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.goal-title{font-size:19px;font-weight:950}
+.goal-title span{color:var(--gold)}
+.goal-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+.goal-stat{background:#0d0b14a8;border:1px solid var(--line);border-radius:13px;padding:13px}
+.goal-stat h3{margin:0 0 7px;font-size:12px}
+.goal-number{font-size:27px;font-weight:950;color:var(--gold)}
+.goal-caption{font-size:10px;color:var(--muted);margin-top:3px}
+.progress{height:8px;background:#342b40;border-radius:20px;overflow:hidden;margin-top:11px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#8657d4,#d6b66c);border-radius:20px}
+.goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.goal-actions input{
+ width:100px;max-width:30%;background:#0d0b14;color:white;
+ border:1px solid var(--line);border-radius:9px;padding:9px;
+}
+.goal-actions button{font-size:10px}
+.library-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.library-stats div{background:#0d0b14a8;border-radius:10px;padding:10px;text-align:center}
+.library-stats strong{display:block;font-size:19px;color:var(--gold)}
+.library-stats small{font-size:9px;color:var(--muted)}
 .modal{
  display:none;position:fixed;inset:0;z-index:50;
- background:#08070df5;overflow-y:auto;
+ background:#08070df7;overflow-y:auto;
 }
-.modal-inner{max-width:700px;margin:auto;padding-bottom:35px}
+.modal-inner{max-width:760px;margin:auto;padding-bottom:35px}
 .detail-hero{
- height:300px;position:relative;display:flex;align-items:flex-end;
+ min-height:290px;position:relative;display:flex;align-items:flex-end;
  padding:22px;background:linear-gradient(0deg,#090810,#09081000 90%),
  linear-gradient(135deg,#35244d,#13101b);
 }
 .detail-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
-.detail-title{position:relative;z-index:2}
-.detail-title h1{font-size:35px;margin:0 0 8px}
-.detail-body{padding:20px}
+.detail-title{position:relative;z-index:2;padding-right:45px}
+.detail-title h1{font-size:clamp(28px,7vw,42px);margin:7px 0}
 .close{
- position:absolute;right:17px;top:17px;z-index:5;
- width:39px;height:39px;border:1px solid #ffffff55;
- border-radius:50%;background:#090810cc;color:white;font-size:22px;
+ position:absolute;right:15px;top:15px;z-index:5;width:40px;height:40px;
+ border:1px solid #ffffff55;border-radius:50%;background:#090810cc;color:white;font-size:23px;
 }
-.meta{color:var(--gold);font-size:11px;letter-spacing:1px}
-.description{font-size:14px;line-height:1.65;color:#c5bfce}
-.platform{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:14px;margin:10px 0;
- background:var(--panel);border:1px solid var(--line);border-radius:13px;
-}
-.platform strong{font-size:13px}
-.platform small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.platform a{
- color:var(--gold);text-decoration:none;font-size:11px;
- font-weight:850;white-space:nowrap;
-}
-.favorite-btn{
+.detail-body{padding:19px}
+.meta{color:var(--gold);font-size:11px;letter-spacing:1px;line-height:1.7}
+.description{font-size:14px;line-height:1.7;color:#c5bfce}
+.action-row{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.action-btn{
  background:#211a30;border:1px solid #51406b;color:var(--gold);
- border-radius:10px;padding:12px 15px;margin-top:12px;
+ border-radius:10px;padding:11px 13px;font-size:11px;font-weight:800;
+}
+.action-btn.done{background:#173025;border-color:#37664f;color:#8ce0b4}
+.platform{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:13px;margin:9px 0;background:var(--panel);
+ border:1px solid var(--line);border-radius:12px;
+}
+.platform strong{font-size:12px}
+.platform small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.platform a{color:var(--gold);text-decoration:none;font-size:10px;font-weight:850;white-space:nowrap}
+.provider-logo{width:32px;height:32px;object-fit:contain;border-radius:7px}
+.season-list{display:grid;gap:8px}
+.season{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:12px;
+}
+.season summary{font-size:12px;font-weight:800;cursor:pointer}
+.episode{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:11px;
+}
+.episode button{
+ border:1px solid var(--line);background:#211a30;color:var(--gold);
+ border-radius:8px;padding:7px;font-size:10px;
 }
 .notice{
- color:#a9a2b3;font-size:11px;line-height:1.6;
- padding:14px;background:#15121d;border-radius:12px;margin-top:18px;
+ color:#a9a2b3;font-size:10px;line-height:1.6;
+ padding:13px;background:#15121d;border-radius:12px;margin-top:17px;
 }
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.toast{
+ position:fixed;left:50%;bottom:90px;transform:translateX(-50%);
+ z-index:100;background:#292139;border:1px solid #604b7b;
+ padding:11px 17px;border-radius:30px;font-size:11px;
+ opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1}
 nav{
  position:fixed;bottom:0;left:0;right:0;z-index:30;
  display:flex;justify-content:space-around;
- padding:11px 5px calc(11px + env(safe-area-inset-bottom));
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom));
  background:#100d18f5;border-top:1px solid var(--line);
+ backdrop-filter:blur(15px);
 }
 nav button{
- background:none;border:0;color:#a8a0b5;font-size:10px;
- display:flex;flex-direction:column;align-items:center;gap:4px;
+ background:none;border:0;color:#a8a0b5;font-size:9px;
+ display:flex;flex-direction:column;align-items:center;gap:3px;
 }
 nav strong{font-size:21px}
 nav button.selected{color:var(--gold)}
-footer{text-align:center;color:#625b6d;font-size:10px;padding:30px 0}
+footer{text-align:center;color:#625b6d;font-size:9px;padding:28px 0}
+.spinner{
+ width:22px;height:22px;border:2px solid #55466a;
+ border-top-color:var(--gold);border-radius:50%;
+ animation:spin .7s linear infinite;margin:20px auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(min-width:650px){
+ main{padding-left:24px;padding-right:24px}
  .hero{min-height:440px;padding:40px}
- .hero h1{font-size:58px}
  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .poster{height:245px}
+ .poster{height:260px}
+ .goal-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="logo">FILM<span>+</span></div>
- <div class="header-label">YOUR CINEMA</div>
+ <div class="header-right">
+  <div class="header-label">YOUR CINEMA</div>
+ </div>
 </header>
 
 <main>
@@ -183,41 +260,99 @@ footer{text-align:center;color:#625b6d;font-size:10px;padding:30px 0}
   <div class="hero-content">
    <div class="eyebrow">VÍTEJ VE FILM+</div>
    <h1>Svět filmu<br><span style="color:var(--gold)">na jednom místě.</span></h1>
-   <p>Objevuj filmy a seriály, prohlížej jejich detaily a zjisti, kde je můžeš sledovat.</p>
-   <button class="gold-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">PROZKOUMAT KATALOG ↓</button>
+   <p>Objevuj filmy, seriály a dokumenty. Sleduj svůj postup a zjisti, kde můžeš své oblíbené tituly sledovat.</p>
+   <button class="gold-btn" onclick="goCatalog()">PROZKOUMAT KATALOG ↓</button>
   </div>
  </section>
 
- <div class="section-head">
-  <h2>Najdi svůj film</h2><small>FILM+ LIBRARY</small>
+ <section id="goal">
+  <div class="section-head">
+   <h2>FILM+ GOAL</h2><small>TVŮJ FILMOVÝ SVĚT</small>
+  </div>
+  <div class="goal-panel">
+   <div class="goal-top">
+    <div>
+     <div class="goal-title">Můj <span>GOAL</span></div>
+     <div class="goal-sub">Tvoje osobní filmové statistiky</div>
+    </div>
+    <div style="font-size:27px">🏆</div>
+   </div>
+   <div class="goal-grid">
+    <div class="goal-stat">
+     <h3>🎬 Zhlédnuté filmy</h3>
+     <div class="goal-number" id="watchedMovies">0</div>
+     <div class="goal-caption">titulů v osobní knihovně</div>
+     <div class="progress"><span id="movieProgress" style="width:0%"></span></div>
+     <div class="goal-caption" id="movieGoalText">Roční cíl: 25 filmů</div>
+    </div>
+    <div class="goal-stat">
+     <h3>📺 Dokončené seriály</h3>
+     <div class="goal-number" id="watchedShows">0</div>
+     <div class="goal-caption">seriálů v osobní knihovně</div>
+     <div class="progress"><span id="showProgress" style="width:0%"></span></div>
+     <div class="goal-caption" id="showGoalText">Roční cíl: 5 seriálů</div>
+    </div>
+   </div>
+   <div class="library-stats">
+    <div><strong id="favoriteCount">0</strong><small>Oblíbené</small></div>
+    <div><strong id="watchlistCount">0</strong><small>Chci vidět</small></div>
+    <div><strong id="totalWatched">0</strong><small>Zhlédnuto celkem</small></div>
+   </div>
+   <div class="goal-actions">
+    <input id="movieTarget" type="number" min="1" max="9999" value="25" aria-label="Roční cíl filmů">
+    <input id="showTarget" type="number" min="1" max="9999" value="5" aria-label="Roční cíl seriálů">
+    <button class="secondary-btn" onclick="saveGoals()">ULOŽIT CÍLE</button>
+   </div>
+   <div class="goal-sub" style="margin-top:12px">
+    Procenta ukazují plnění tvých osobních ročních cílů, nikoli podíl z celé databáze TMDB.
+   </div>
+  </div>
+ </section>
+
+ <div class="section-head" id="catalog">
+  <h2 id="listTitle">Trendy a doporučení</h2>
+  <small id="count">TMDB</small>
  </div>
- <input id="search" class="search" placeholder="⌕  Hledat filmy a seriály..." oninput="render()">
+
+ <input id="search" class="search" placeholder="⌕  Hledat filmy a seriály..." autocomplete="off">
 
  <div class="tabs">
-  <button class="tab active" data-filter="Vše" onclick="setFilter('Vše',this)">Vše</button>
-  <button class="tab" data-filter="Film" onclick="setFilter('Film',this)">Filmy</button>
-  <button class="tab" data-filter="Seriál" onclick="setFilter('Seriál',this)">Seriály</button>
-  <button class="tab" data-filter="Dokument" onclick="setFilter('Dokument',this)">Dokumenty</button>
-  <button class="tab" data-filter="Oblíbené" onclick="setFilter('Oblíbené',this)">♥ Oblíbené</button>
+  <button class="tab active" data-filter="trending" onclick="setFilter('trending',this)">Trendy</button>
+  <button class="tab" data-filter="movie" onclick="setFilter('movie',this)">Filmy</button>
+  <button class="tab" data-filter="tv" onclick="setFilter('tv',this)">Seriály</button>
+  <button class="tab" data-filter="docs" onclick="setFilter('docs',this)">Dokumenty</button>
+  <button class="tab" data-filter="favorites" onclick="setFilter('favorites',this)">♥ Oblíbené</button>
+  <button class="tab" data-filter="watchlist" onclick="setFilter('watchlist',this)">Chci vidět</button>
+  <button class="tab" data-filter="watched" onclick="setFilter('watched',this)">Zhlédnuté</button>
  </div>
 
- <section id="catalog">
-  <div class="section-head">
-   <h2 id="listTitle">Doporučujeme</h2><small id="count"></small>
-  </div>
-  <div class="grid" id="cards"></div>
- </section>
+ <div class="filters">
+  <select id="sortSelect" onchange="applySort()">
+   <option value="popular">Nejpopulárnější</option>
+   <option value="rating">Nejlépe hodnocené</option>
+   <option value="newest">Nejnovější</option>
+  </select>
+ </div>
+
+ <div id="status" class="status">Načítám katalog…</div>
+ <div class="grid" id="cards"></div>
+ <div class="load-more">
+  <button class="secondary-btn" id="loadMore" onclick="loadMore()" style="display:none">NAČÍST DALŠÍ TITULY ↓</button>
+ </div>
 
  <div class="notice">
-  FILM+ je prototyp filmového katalogu. Dostupnost titulů na jednotlivých službách je nutné ověřit. Tlačítka vedou na vyhledávání nebo oficiální stránky služeb, nikoli na garantovaný stream.
+  FILM+ používá filmová a televizní data TMDB. Údaje o dostupnosti jsou poskytovány prostřednictvím TMDB a JustWatch. Externí vyhledávání na dalších webech není potvrzením dostupnosti ani legálnosti obsahu.
  </div>
- <footer>FILM+ © 2026 · YOUR CINEMA. YOUR WORLD.</footer>
+ <footer>
+  FILM+ © 2027 · YOUR CINEMA. YOUR WORLD.<br>
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+ </footer>
 </main>
 
-<div class="modal" id="modal">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail titulu">
  <div class="modal-inner">
   <div class="detail-hero" id="detailHero">
-   <button class="close" onclick="closeDetail()">×</button>
+   <button class="close" onclick="closeDetail()" aria-label="Zavřít">×</button>
    <div class="detail-title">
     <div class="meta" id="detailType"></div>
     <h1 id="detailName"></h1>
@@ -226,174 +361,559 @@ footer{text-align:center;color:#625b6d;font-size:10px;padding:30px 0}
   <div class="detail-body">
    <div class="meta" id="detailMeta"></div>
    <p class="description" id="detailDescription"></p>
-   <button class="favorite-btn" id="favoriteDetail" onclick="toggleDetailFavorite()">♡ Přidat do oblíbených</button>
-   <div class="section-head"><h2>Kde sledovat</h2><small>MOŽNOSTI VYHLEDÁVÁNÍ</small></div>
-   <div id="platforms"></div>
-   <div class="notice">Odkazy slouží k vyhledání titulu na dané službě. Neznamenají potvrzení, že služba titul právě nabízí nebo že je přehrávání zdarma.</div>
+   <div class="action-row">
+    <button class="action-btn" id="favoriteDetail" onclick="toggleDetailFavorite()">♡ Oblíbené</button>
+    <button class="action-btn" id="watchlistDetail" onclick="toggleDetailWatchlist()">＋ Chci vidět</button>
+    <button class="action-btn" id="watchedDetail" onclick="toggleDetailWatched()">✓ Zhlédnuto</button>
+   </div>
+   <div id="seriesArea"></div>
+   <div class="section-head"><h2>Kde sledovat</h2><small>ČESKÁ REPUBLIKA</small></div>
+   <div id="platforms"><div class="status">Načítám dostupnost…</div></div>
+   <div class="section-head"><h2>Další možnosti</h2><small>EXTERNÍ VYHLEDÁVÁNÍ</small></div>
+   <div id="externalPlatforms"></div>
+   <div class="notice">
+    Ověřená dostupnost vychází z dat poskytovatele TMDB/JustWatch. Nabídka se může měnit. Externí vyhledávací odkazy jsou neověřené a neznamenají, že daný web titul nabízí.
+   </div>
   </div>
  </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <nav>
- <button class="selected" onclick="home(this)"><strong>⌂</strong>Domů</button>
- <button onclick="searchFocus(this)"><strong>⌕</strong>Hledat</button>
- <button onclick="favoritesPage(this)"><strong>♡</strong>Oblíbené</button>
+ <button class="selected" onclick="navHome(this)"><strong>⌂</strong>Domů</button>
+ <button onclick="navMovies(this)"><strong>▣</strong>Filmy</button>
+ <button onclick="navShows(this)"><strong>▤</strong>Seriály</button>
+ <button onclick="navGoal(this)"><strong>🏆</strong>GOAL</button>
+ <button onclick="navSearch(this)"><strong>⌕</strong>Hledat</button>
 </nav>
 
 <script>
-const movies=[
- {
- id:1,title:"Simpsonovi",type:"Seriál",year:"1989–současnost",
- genre:"Animovaný · Komedie",
- description:"Legendární rodina ze Springfieldu. Homer, Marge, Bart, Líza a Maggie v kultovním animovaném seriálu.",
- image:"",
- platforms:[
-  ["Přehraj.to","Vyhledat titul","https://prehraj.to/"],
-  ["Disney+","Ověřit nabídku","https://www.disneyplus.com/"],
-  ["JustWatch","Ověřit dostupnost v ČR","https://www.justwatch.com/cz"],
-  ["YouTube","Vyhledat oficiální ukázky","https://www.youtube.com/results?search_query=Simpsonovi"]
- ]
- },
- {
- id:2,title:"Pán prstenů",type:"Film",year:"2001",
- genre:"Fantasy · Dobrodružný",
- description:"Legendární fantasy dobrodružství ze Středozemě.",
- image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700",
- platforms:[
-  ["Přehraj.to","Vyhledat titul","https://prehraj.to/"],
-  ["JustWatch","Ověřit dostupnost","https://www.justwatch.com/cz"],
-  ["YouTube","Vyhledat nabídku","https://www.youtube.com/results?search_query=P%C3%A1n+prsten%C5%AF"]
- ]
- },
- {
- id:3,title:"Stranger Things",type:"Seriál",year:"2016",
- genre:"Sci-fi · Drama · Thriller",
- description:"Tajemství, přátelství a podivné události v malém americkém městě.",
- image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700",
- platforms:[
-  ["Přehraj.to","Vyhledat titul","https://prehraj.to/"],
-  ["Netflix","Ověřit nabídku","https://www.netflix.com/"],
-  ["JustWatch","Ověřit dostupnost","https://www.justwatch.com/cz"]
- ]
- },
- {
- id:4,title:"Breaking Bad",type:"Seriál",year:"2008",
- genre:"Krimi · Drama",
- description:"Učitel chemie se vydává na nebezpečnou životní cestu.",
- image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700",
- platforms:[
-  ["Přehraj.to","Vyhledat titul","https://prehraj.to/"],
-  ["Netflix","Ověřit nabídku","https://www.netflix.com/"],
-  ["JustWatch","Ověřit dostupnost","https://www.justwatch.com/cz"]
- ]
- },
- {
- id:5,title:"Planeta Země",type:"Dokument",year:"2006",
- genre:"Příroda · Dokument",
- description:"Velkolepý pohled na přírodu a život na naší planetě.",
- image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700",
- platforms:[
-  ["iVysílání ČT","Prohledat nabídku","https://www.ceskatelevize.cz/ivysilani/"],
-  ["YouTube","Vyhledat dokument","https://www.youtube.com/results?search_query=Planeta+Zem%C4%9B+dokument"]
- ]
- },
- {
- id:6,title:"Filmové novinky",type:"Film",year:"Výběr",
- genre:"Různé žánry",
- description:"Prostor pro další filmy, které později načteme z filmové databáze.",
- image:"https://images.unsplash.com/photo-1485846234645-a62644f84728?w=700",
- platforms:[
-  ["Přehraj.to","Vyhledat filmy","https://prehraj.to/"],
-  ["JustWatch","Procházet nabídku","https://www.justwatch.com/cz"]
- ]
+"use strict";
+
+/* FILM+ API – klíč TMDB zůstává pouze v Cloudflare Workeru. */
+const API_BASE = "https://film-plus-api.8w7ptyr722.workers.dev";
+const IMG = "https://image.tmdb.org/t/p/";
+const STORE = "filmplus-v4";
+
+const state = {
+ filter:"trending",
+ page:1,
+ totalPages:1,
+ items:[],
+ selected:null,
+ busy:false,
+ query:"",
+ sort:"popular"
+};
+
+function defaultData(){
+ return {
+  favorites:[],
+  watchlist:[],
+  watched:[],
+  goals:{movies:25,shows:5},
+  episodes:{}
+ };
+}
+
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORE);
+  if(!raw)return defaultData();
+  const d=JSON.parse(raw);
+  return {
+   ...defaultData(),...d,
+   goals:{...defaultData().goals,...(d.goals||{})},
+   episodes:d.episodes||{}
+  };
+ }catch(e){
+  return defaultData();
  }
-];
+}
 
-let filter="Vše";
-let selected=null;
-let favorites=JSON.parse(localStorage.getItem("filmplus-favs")||"[]");
+let data=loadData();
 
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const items=movies.filter(m=>{
-  const f=filter==="Vše"||m.type===filter||(filter==="Oblíbené"&&favorites.includes(m.id));
-  return f&&(m.title+" "+m.genre+" "+m.description).toLowerCase().includes(q);
+function saveData(){
+ try{
+  localStorage.setItem(STORE,JSON.stringify(data));
+ }catch(e){
+  toast("Nepodařilo se uložit data v telefonu.");
+ }
+}
+
+function keyOf(item){
+ return (item.media_type||item.type||"movie")+":"+item.id;
+}
+
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function dateYear(item){
+ const d=item.release_date||item.first_air_date||"";
+ return d?d.slice(0,4):"Rok neuveden";
+}
+
+function displayTitle(item){
+ return item.title||item.name||"Bez názvu";
+}
+
+function mediaType(item){
+ return item.media_type||item.type||
+  (item.title?"movie":"tv");
+}
+
+function typeLabel(item){
+ const t=mediaType(item);
+ return t==="movie"?"FILM":t==="tv"?"SERIÁL":"TITUL";
+}
+
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+
+async function api(path,params={}){
+ const url=new URL(API_BASE+path);
+ Object.entries(params).forEach(([k,v])=>{
+  if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,v);
  });
- document.getElementById("listTitle").textContent=filter==="Oblíbené"?"Oblíbené tituly":filter==="Vše"?"Doporučujeme":filter;
- document.getElementById("count").textContent=items.length+" titulů";
- document.getElementById("cards").innerHTML=items.length?items.map(m=>`
-  <article class="movie" onclick="openDetail(${m.id})">
-   <div class="poster">
-    ${m.image?`<img src="${m.image}" alt="" loading="lazy" onerror="this.style.display='none'">`:
-    `<div class="fallback"><strong>+</strong><span>FILM+ ORIGINAL</span></div>`}
-    <div class="poster-tag">${m.type.toUpperCase()}</div>
-    <div class="poster-title">${m.title}</div>
-   </div>
-   <div class="movie-info">
-    <h3>${m.title}</h3>
-    <p>${m.year} · ${m.genre}</p>
-   </div>
-  </article>`).join(""):'<div class="empty">Žádný titul jsme nenašli.</div>';
+ const response=await fetch(url.toString(),{
+  method:"GET",
+  headers:{"Accept":"application/json"}
+ });
+ if(!response.ok)throw new Error("API chyba "+response.status);
+ return response.json();
 }
-function setFilter(f,b){
- filter=f;
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");render();
+
+function setStatus(message){
+ document.getElementById("status").textContent=message;
 }
-function openDetail(id){
- selected=movies.find(m=>m.id===id);
- document.getElementById("detailName").textContent=selected.title;
- document.getElementById("detailType").textContent=selected.type.toUpperCase();
- document.getElementById("detailMeta").textContent=selected.year+" · "+selected.genre;
- document.getElementById("detailDescription").textContent=selected.description;
- const hero=document.getElementById("detailHero");
- hero.querySelectorAll("img").forEach(x=>x.remove());
- if(selected.image){
-  const img=document.createElement("img");img.src=selected.image;img.alt="";
-  hero.prepend(img);
+
+function setLoading(show){
+ state.busy=show;
+ document.getElementById("loadMore").style.display=
+  !show&&state.page<state.totalPages?"block":"none";
+ if(show)setStatus("Načítám tituly…");
+}
+
+async function loadCatalog(reset=true){
+ if(state.busy)return;
+ if(reset){
+  state.page=1;
+  state.items=[];
  }
- document.getElementById("platforms").innerHTML=selected.platforms.map(p=>`
-  <div class="platform">
-   <div><strong>${p[0]}</strong><small>${p[1]}</small></div>
-   <a href="${p[2]}" target="_blank" rel="noopener">OTEVŘÍT ↗</a>
-  </div>`).join("");
- updateFavoriteButton();
+ state.busy=true;
+ setLoading(true);
+ document.getElementById("cards").innerHTML=
+  '<div class="empty"><div class="spinner"></div>Načítám katalog…</div>';
+
+ try{
+  let result;
+  const lang={language:"cs-CZ",page:state.page};
+
+  if(state.query.trim()){
+   result=await api("/search/multi",{
+    ...lang,query:state.query.trim(),include_adult:"false"
+   });
+   result.results=(result.results||[]).filter(x=>
+    x.media_type==="movie"||x.media_type==="tv"
+   );
+  }else if(state.filter==="trending"){
+   result=await api("/trending/all/week",lang);
+   result.results=(result.results||[]).filter(x=>
+    x.media_type==="movie"||x.media_type==="tv"
+   );
+  }else if(state.filter==="movie"){
+   result=await api("/discover/movie",{
+    ...lang,sort_by:sortValue(),include_adult:"false"
+   });
+   result.results=(result.results||[]).map(x=>({...x,media_type:"movie"}));
+  }else if(state.filter==="tv"){
+   result=await api("/discover/tv",{
+    ...lang,sort_by:sortValue()
+   });
+   result.results=(result.results||[]).map(x=>({...x,media_type:"tv"}));
+  }else if(state.filter==="docs"){
+   result=await api("/discover/movie",{
+    ...lang,with_genres:"99",sort_by:sortValue()
+   });
+   result.results=(result.results||[]).map(x=>({...x,media_type:"movie"}));
+  }else{
+   const ids=state.filter==="favorites"?data.favorites:
+    state.filter==="watchlist"?data.watchlist:data.watched;
+   const all=[...new Map(state.items.map(x=>[keyOf(x),x])).values()];
+   result={results:all.filter(x=>ids.includes(keyOf(x)))};
+  }
+
+  let rows=result.results||[];
+  if(state.filter==="favorites"||state.filter==="watchlist"||state.filter==="watched"){
+   const ids=state.filter==="favorites"?data.favorites:
+    state.filter==="watchlist"?data.watchlist:data.watched;
+   rows=allKnownItems().filter(x=>ids.includes(keyOf(x)));
+   result.total_pages=1;
+  }
+
+  state.totalPages=Math.min(result.total_pages||1,500);
+  state.items=reset?rows:[...state.items,...rows];
+  renderCards();
+  setStatus(state.items.length?
+   "Zobrazeno "+state.items.length+" titulů · data z TMDB":
+   "Žádné tituly jsme nenašli.");
+ }catch(error){
+  console.error(error);
+  document.getElementById("cards").innerHTML=
+   '<div class="empty">Katalog se nepodařilo načíst.<br>Zkontroluj připojení nebo dostupnost API.</div>';
+  setStatus("Chyba při načítání katalogu.");
+ }finally{
+  state.busy=false;
+  setLoading(false);
+ }
+}
+
+function allKnownItems(){
+ const map=new Map();
+ state.items.forEach(x=>map.set(keyOf(x),x));
+ if(state.selected)map.set(keyOf(state.selected),state.selected);
+ return [...map.values()];
+}
+
+function sortValue(){
+ if(state.sort==="rating")return "vote_average.desc";
+ if(state.sort==="newest")return "primary_release_date.desc";
+ return "popularity.desc";
+}
+
+function applySort(){
+ state.sort=document.getElementById("sortSelect").value;
+ loadCatalog(true);
+}
+
+function renderCards(){
+ const cards=document.getElementById("cards");
+ const rows=state.items;
+ document.getElementById("count").textContent=rows.length+" titulů";
+ document.getElementById("listTitle").textContent=
+  state.query?"Výsledky hledání":
+  ({trending:"Trendy a doporučení",movie:"Filmy",tv:"Seriály",
+    docs:"Dokumenty",favorites:"Oblíbené",watchlist:"Chci vidět",
+    watched:"Zhlédnuté"}[state.filter]||"Katalog");
+
+ if(!rows.length){
+  cards.innerHTML='<div class="empty">Zatím zde nic není.</div>';
+  return;
+ }
+
+ cards.innerHTML=rows.map(item=>{
+  const id=keyOf(item);
+  const title=safeText(displayTitle(item));
+  const poster=item.poster_path?IMG+"w500"+item.poster_path:"";
+  const favorite=data.favorites.includes(id);
+  const rating=Number(item.vote_average||0);
+  return `
+   <article class="movie" onclick="openDetail('${safeText(id)}')">
+    <div class="poster">
+     ${poster?`<img src="${poster}" alt="" loading="lazy" onerror="this.remove()">`:""}
+     <div class="poster-tag">${typeLabel(item)}</div>
+     <button class="card-heart ${favorite?"on":""}"
+      onclick="event.stopPropagation();toggleFavorite('${safeText(id)}')"
+      aria-label="Oblíbené">${favorite?"♥":"♡"}</button>
+     <div class="poster-title">${title}</div>
+    </div>
+    <div class="movie-info">
+     <h3>${title}</h3>
+     <p>${dateYear(item)}</p>
+     ${rating?`<p class="rating">★ ${rating.toFixed(1)} / 10</p>`:""}
+    </div>
+   </article>`;
+ }).join("");
+}
+
+function loadMore(){
+ if(state.page>=state.totalPages||state.busy)return;
+ state.page++;
+ loadCatalog(false);
+}
+
+function setFilter(filter,button){
+ state.filter=filter;
+ state.query="";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ loadCatalog(true);
+}
+
+let searchTimer;
+document.getElementById("search").addEventListener("input",e=>{
+ clearTimeout(searchTimer);
+ state.query=e.target.value;
+ searchTimer=setTimeout(()=>loadCatalog(true),450);
+});
+
+function toggleArray(arrayName,id){
+ const arr=data[arrayName];
+ data[arrayName]=arr.includes(id)?arr.filter(x=>x!==id):[...arr,id];
+ saveData();
+ updateGoal();
+ renderCards();
+ if(state.selected)updateDetailButtons();
+}
+
+function toggleFavorite(id){toggleArray("favorites",id)}
+function toggleDetailFavorite(){
+ if(state.selected)toggleFavorite(keyOf(state.selected));
+}
+function toggleDetailWatchlist(){
+ if(state.selected)toggleArray("watchlist",keyOf(state.selected));
+}
+function toggleDetailWatched(){
+ if(state.selected)toggleArray("watched",keyOf(state.selected));
+}
+
+function updateDetailButtons(){
+ if(!state.selected)return;
+ const id=keyOf(state.selected);
+ const f=data.favorites.includes(id);
+ const w=data.watchlist.includes(id);
+ const d=data.watched.includes(id);
+ setButton("favoriteDetail",f?"♥ V oblíbených":"♡ Přidat do oblíbených",f);
+ setButton("watchlistDetail",w?"✓ V seznamu":"＋ Chci vidět",w);
+ setButton("watchedDetail",d?"✓ Zhlédnuto":"○ Označit zhlédnuto",d);
+}
+
+function setButton(id,label,on){
+ const el=document.getElementById(id);
+ el.textContent=label;
+ el.classList.toggle("done",on);
+}
+
+async function openDetail(id){
+ const item=allKnownItems().find(x=>keyOf(x)===id);
+ if(!item)return;
+ state.selected=item;
  document.getElementById("modal").style.display="block";
  document.body.style.overflow="hidden";
+ document.getElementById("detailName").textContent=displayTitle(item);
+ document.getElementById("detailType").textContent=typeLabel(item);
+ document.getElementById("detailMeta").textContent="Načítám podrobnosti…";
+ document.getElementById("detailDescription").textContent=item.overview||"Popis není k dispozici.";
+ document.getElementById("platforms").innerHTML='<div class="spinner"></div>';
+ document.getElementById("seriesArea").innerHTML="";
+ document.getElementById("externalPlatforms").innerHTML="";
+ updateDetailButtons();
+
+ const hero=document.getElementById("detailHero");
+ hero.querySelectorAll("img").forEach(x=>x.remove());
+ if(item.backdrop_path){
+  const img=document.createElement("img");
+  img.src=IMG+"w1280"+item.backdrop_path;
+  img.alt="";
+  hero.prepend(img);
+ }
+
+ try{
+  const type=mediaType(item);
+  const detail=await api("/"+type+"/"+item.id,{language:"cs-CZ"});
+  state.selected={...item,...detail,media_type:type};
+  document.getElementById("detailName").textContent=displayTitle(state.selected);
+  document.getElementById("detailMeta").textContent=
+   (dateYear(detail))+" · "+
+   (detail.genres||[]).map(x=>x.name).join(" · ")+
+   (detail.vote_average?" · ★ "+Number(detail.vote_average).toFixed(1):"");
+  document.getElementById("detailDescription").textContent=
+   detail.overview||"Popis není k dispozici.";
+  updateDetailButtons();
+
+  if(type==="tv")loadSeasons(detail);
+  loadProviders(type,item.id);
+  makeExternalLinks(displayTitle(detail));
+ }catch(e){
+  console.error(e);
+  document.getElementById("detailMeta").textContent="Podrobnosti se nepodařilo načíst.";
+  document.getElementById("platforms").textContent="Dostupnost není nyní k dispozici.";
+  makeExternalLinks(displayTitle(item));
+ }
 }
+
+async function loadProviders(type,id){
+ const target=document.getElementById("platforms");
+ try{
+  const result=await api("/"+type+"/"+id+"/watch/providers");
+  const cz=result.results&&result.results.CZ;
+  if(!cz){
+   target.innerHTML='<div class="empty">Pro tento titul nejsou v databázi uvedeny ověřené nabídky v ČR.</div>';
+   return;
+  }
+  const groups=[
+   ["flatrate","Předplatné"],
+   ["free","Zdarma"],
+   ["ads","Zdarma s reklamami"],
+   ["rent","Půjčení"],
+   ["buy","Koupě"]
+  ];
+  let html="";
+  groups.forEach(([key,label])=>{
+   (cz[key]||[]).forEach(p=>{
+    const logo=p.logo_path?IMG+"w92"+p.logo_path:"";
+    html+=`<div class="platform">
+     <div style="display:flex;align-items:center;gap:10px">
+      ${logo?`<img class="provider-logo" src="${logo}" alt="">`:""}
+      <div><strong>${safeText(p.provider_name)}</strong><small>${label} · nabídka podle TMDB / JustWatch</small></div>
+     </div>
+     ${cz.link?`<a href="${safeText(cz.link)}" target="_blank" rel="noopener noreferrer">OVĚŘIT ↗</a>`:""}
+    </div>`;
+   });
+  });
+  target.innerHTML=html||'<div class="empty">Žádné nabídky nejsou uvedeny.</div>';
+ }catch(e){
+  target.innerHTML='<div class="empty">Dostupnost se nepodařilo načíst.</div>';
+ }
+}
+
+function makeExternalLinks(title){
+ const q=encodeURIComponent(title);
+ const links=[
+  ["Přehraj.to","https://prehraj.to/?search="+q],
+  ["Bombuj","https://www.google.com/search?q="+q+"+site%3Abombuj.si"],
+  ["JustWatch ČR","https://www.justwatch.com/cz/vyhledavani?q="+q]
+ ];
+ document.getElementById("externalPlatforms").innerHTML=links.map(x=>`
+  <div class="platform">
+   <div><strong>${safeText(x[0])}</strong><small>Neověřeno · externí vyhledávání</small></div>
+   <a href="${x[1]}" target="_blank" rel="noopener noreferrer">VYHLEDAT ↗</a>
+  </div>`).join("");
+}
+
+async function loadSeasons(detail){
+ const area=document.getElementById("seriesArea");
+ if(!detail.seasons||!detail.seasons.length)return;
+ area.innerHTML='<div class="section-head"><h2>Řady a epizody</h2></div><div class="season-list" id="seasonList"></div>';
+ const list=document.getElementById("seasonList");
+ detail.seasons.filter(s=>s.season_number>0).forEach(s=>{
+  const node=document.createElement("details");
+  node.className="season";
+  const summary=document.createElement("summary");
+  summary.textContent=s.name+" · "+(s.episode_count||"?")+" epizod";
+  node.appendChild(summary);
+  const contents=document.createElement("div");
+  contents.className="status";
+  contents.textContent="Otevři řadu pro načtení epizod.";
+  node.appendChild(contents);
+  node.addEventListener("toggle",async()=>{
+   if(!node.open||node.dataset.loaded)return;
+   node.dataset.loaded="1";
+   contents.innerHTML='<div class="spinner"></div>';
+   try{
+    const season=await api("/tv/"+detail.id+"/season/"+s.season_number,{language:"cs-CZ"});
+    contents.innerHTML="";
+    (season.episodes||[]).forEach(ep=>{
+     const epKey=detail.id+":"+ep.id;
+     const done=!!data.episodes[epKey];
+     const row=document.createElement("div");
+     row.className="episode";
+     const label=document.createElement("span");
+     label.textContent="E"+ep.episode_number+" · "+ep.name;
+     const button=document.createElement("button");
+     button.textContent=done?"✓ Zhlédnuto":"Označit";
+     button.addEventListener("click",()=>{
+      data.episodes[epKey]=!data.episodes[epKey];
+      saveData();
+      button.textContent=data.episodes[epKey]?"✓ Zhlédnuto":"Označit";
+      updateGoal();
+     });
+     row.append(label,button);
+     contents.appendChild(row);
+    });
+   }catch(e){
+    contents.textContent="Epizody se nepodařilo načíst.";
+   }
+  });
+  list.appendChild(node);
+ });
+}
+
 function closeDetail(){
  document.getElementById("modal").style.display="none";
  document.body.style.overflow="";
+ state.selected=null;
 }
-function updateFavoriteButton(){
- const yes=favorites.includes(selected.id);
- document.getElementById("favoriteDetail").textContent=yes?"♥ Odebrat z oblíbených":"♡ Přidat do oblíbených";
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeDetail();
+});
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeDetail();
+});
+
+function updateGoal(){
+ const movieCount=data.watched.filter(x=>x.startsWith("movie:")).length;
+ const showCount=data.watched.filter(x=>x.startsWith("tv:")).length;
+ const movieTarget=Math.max(1,Number(data.goals.movies)||25);
+ const showTarget=Math.max(1,Number(data.goals.shows)||5);
+ const mp=Math.min(100,movieCount/movieTarget*100);
+ const sp=Math.min(100,showCount/showTarget*100);
+ document.getElementById("watchedMovies").textContent=movieCount;
+ document.getElementById("watchedShows").textContent=showCount;
+ document.getElementById("movieProgress").style.width=mp+"%";
+ document.getElementById("showProgress").style.width=sp+"%";
+ document.getElementById("movieGoalText").textContent=
+  "Roční cíl: "+movieTarget+" filmů · "+Math.round(mp)+" %";
+ document.getElementById("showGoalText").textContent=
+  "Roční cíl: "+showTarget+" seriálů · "+Math.round(sp)+" %";
+ document.getElementById("favoriteCount").textContent=data.favorites.length;
+ document.getElementById("watchlistCount").textContent=data.watchlist.length;
+ document.getElementById("totalWatched").textContent=movieCount+showCount;
 }
-function toggleDetailFavorite(){
- const id=selected.id;
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem("filmplus-favs",JSON.stringify(favorites));
- updateFavoriteButton();render();
+
+function saveGoals(){
+ data.goals.movies=Math.max(1,Math.min(9999,Number(document.getElementById("movieTarget").value)||25));
+ data.goals.shows=Math.max(1,Math.min(9999,Number(document.getElementById("showTarget").value)||5));
+ saveData();updateGoal();toast("Osobní cíle byly uloženy.");
 }
-function home(b){
- navSelect(b);filter="Vše";document.getElementById("search").value="";
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="Vše"));
- render();window.scrollTo({top:0,behavior:"smooth"});
+
+function goCatalog(){
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
 }
-function searchFocus(b){
- navSelect(b);document.getElementById("search").focus();
- document.getElementById("search").scrollIntoView({behavior:"smooth",block:"center"});
-}
-function favoritesPage(b){
- navSelect(b);filter="Oblíbené";
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="Oblíbené"));
- render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
-}
-function navSelect(b){
+function navSelect(button){
  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("selected"));
- b.classList.add("selected");
+ button.classList.add("selected");
 }
-render();
+function navHome(b){
+ navSelect(b);
+ setFilter("trending",document.querySelector('[data-filter="trending"]'));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function navMovies(b){
+ navSelect(b);
+ setFilter("movie",document.querySelector('[data-filter="movie"]'));
+ goCatalog();
+}
+function navShows(b){
+ navSelect(b);
+ setFilter("tv",document.querySelector('[data-filter="tv"]'));
+ goCatalog();
+}
+function navGoal(b){
+ navSelect(b);
+ document.getElementById("goal").scrollIntoView({behavior:"smooth"});
+}
+function navSearch(b){
+ navSelect(b);
+ document.getElementById("search").scrollIntoView({behavior:"smooth",block:"center"});
+ setTimeout(()=>document.getElementById("search").focus(),350);
+}
+
+document.getElementById("movieTarget").value=data.goals.movies;
+document.getElementById("showTarget").value=data.goals.shows;
+updateGoal();
+loadCatalog(true);
 </script>
 </body>
 </html>
