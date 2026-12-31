@@ -1,64 +1,288 @@
 
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b12">
-<title>FILM+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090810">
+<title>FILM+ | Your Cinema</title>
 <style>
+:root{
+ --bg:#090810;--panel:#151321;--panel2:#201b30;
+ --purple:#9565ed;--gold:#c9a75b;--muted:#aaa5b7;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-header{padding:25px 20px 15px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:30px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:#a78bfa}
-.tag{color:#999;font-size:12px}
-main{padding:15px 20px}
-.hero{background:linear-gradient(135deg,#28204c,#111827);border:1px solid #393052;border-radius:22px;padding:25px 20px;margin:12px 0 25px}
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero p{color:#c6c3d2;line-height:1.5}
-button{border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;cursor:pointer}
-.primary{background:#a78bfa;color:#130d24;width:100%}
-.secondary{background:#242536;color:white;width:100%;margin-top:10px}
-h2{font-size:19px;margin:25px 0 12px}
-.info{background:#151722;padding:17px;border-radius:15px;color:#b9bac8;line-height:1.5;font-size:14px}
-#player{display:none;margin-top:20px}
-iframe{width:100%;height:65vh;border:0;border-radius:14px;background:#151722}
-footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
+body{
+ margin:0;background:var(--bg);color:#fff;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:rgba(9,8,16,.94);backdrop-filter:blur(16px);
+ padding:15px 20px;border-bottom:1px solid #292337;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:29px;font-weight:950;letter-spacing:-1.5px}
+.logo span{color:var(--gold)}
+.header-right{color:var(--gold);font-size:11px;letter-spacing:2px}
+main{max-width:1050px;margin:auto;padding:15px 18px 100px}
+.hero{
+ min-height:340px;border-radius:24px;padding:27px 23px;
+ display:flex;flex-direction:column;justify-content:flex-end;
+ background:
+ radial-gradient(ellipse at 80% 20%,#7450a8 0%,transparent 42%),
+ linear-gradient(135deg,#21152f,#11101c 65%,#302344);
+ border:1px solid #49345f;position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"+";position:absolute;right:20px;top:-35px;
+ font-size:260px;font-weight:900;color:#ffffff09;
+}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800}
+.hero h1{font-size:42px;line-height:1.04;margin:12px 0}
+.hero p{color:#d0c9d9;line-height:1.5;max-width:390px;font-size:14px}
+.gold-btn{
+ background:linear-gradient(120deg,#e1c47d,#b38a3e);
+ color:#17111c;border:0;border-radius:12px;
+ padding:14px 20px;font-weight:850;font-size:14px;
+}
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:30px 0 15px;
+}
+h2{font-size:20px;margin:0}
+.section-head small{color:var(--gold);font-size:11px}
+.search{
+ width:100%;padding:16px;border-radius:14px;
+ background:var(--panel);border:1px solid #30283e;
+ color:white;font-size:15px;outline:none;
+}
+.search:focus{border-color:var(--purple)}
+.tabs{display:flex;gap:9px;overflow-x:auto;padding:15px 0 5px}
+.tab{
+ flex-shrink:0;border:1px solid #393147;background:var(--panel);
+ color:#c6bfd0;border-radius:30px;padding:10px 17px;font-size:13px;
+}
+.tab.active{background:#392755;border-color:var(--purple);color:white}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+}
+.card{
+ background:var(--panel);border:1px solid #292437;
+ border-radius:17px;overflow:hidden;min-width:0;
+}
+.art{
+ height:135px;padding:15px;display:flex;flex-direction:column;
+ justify-content:space-between;position:relative;overflow:hidden;
+ background:linear-gradient(140deg,#49316d,#181323);
+}
+.art:after{
+ content:"";position:absolute;width:130px;height:130px;
+ border:1px solid #ffffff20;border-radius:50%;
+ right:-35px;bottom:-55px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05;
+}
+.art .symbol{font-size:38px;z-index:1}
+.tag{
+ font-size:9px;letter-spacing:1.5px;color:var(--gold);
+ font-weight:900;z-index:1;
+}
+.card-content{padding:13px}
+.card h3{font-size:15px;margin:0 0 7px}
+.card p{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.card a{
+ display:block;text-align:center;text-decoration:none;
+ color:#17111c;background:var(--gold);
+ padding:11px;border-radius:10px;font-size:12px;font-weight:850;
+}
+.favorite{
+ background:none;border:0;color:var(--gold);
+ font-size:22px;position:absolute;right:10px;top:8px;z-index:2;
+}
+.notice{
+ background:#171321;border:1px solid #382b4b;
+ padding:16px;border-radius:14px;color:#c5bdce;
+ font-size:12px;line-height:1.6;margin-top:22px;
+}
+.empty{grid-column:1/-1;color:var(--muted);padding:25px;text-align:center}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:15;
+ display:flex;justify-content:space-around;
+ padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+ background:rgba(16,13,24,.97);border-top:1px solid #30283e;
+}
+nav button{
+ background:none;border:0;color:#a8a0b5;font-size:11px;
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+nav button strong{font-size:20px}
+nav button.selected{color:var(--gold)}
+footer{text-align:center;color:#625b6d;font-size:10px;padding:30px 0}
+@media(min-width:650px){
+ .hero{min-height:400px;padding:40px}
+ .hero h1{font-size:55px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .art{height:165px}
+}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">FILM<span>+</span></div>
- <div class="tag">RODINNÉ KINO</div>
+ <div class="header-right">YOUR CINEMA</div>
 </header>
+
 <main>
  <section class="hero">
-  <h1>Vítej ve FILM+</h1>
-  <p>Tvoje rodinné kino. Filmy a seriály na jednom přehledném místě.</p>
-  <button class="primary" onclick="openService()">Otevřít Přehraj.to</button>
+  <div class="eyebrow">VÍTEJ VE SVÉM KINĚ</div>
+  <h1>Filmy.<br>Seriály.<br><span style="color:var(--gold)">Bez hranic.</span></h1>
+  <p>Objevuj svět filmu na jednom místě. České i zahraniční tituly z dostupných bezplatných zdrojů.</p>
+  <div><button class="gold-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">PROZKOUMAT KNIHOVNU ↓</button></div>
  </section>
 
- <h2>🎬 Tvoje filmová knihovna</h2>
- <div class="info">
-  Zatím připravujeme propojení s Přehraj.to. Po přihlášení můžeš vyzkoušet otevření služby přímo v aplikaci.
+ <div class="section-head">
+  <h2>Objev svůj další film</h2>
+  <small>FILM+ COLLECTION</small>
  </div>
 
- <div id="player">
-  <h2>Přehrávání</h2>
-  <iframe id="service" title="Přehraj.to"></iframe>
-  <button class="secondary" onclick="window.open('https://prehraj.to','_blank')">Otevřít samostatně v Safari</button>
+ <input class="search" id="search" placeholder="⌕  Hledat film nebo zdroj..." oninput="render()">
+
+ <div class="tabs">
+  <button class="tab active" data-filter="all" onclick="setFilter('all',this)">Vše</button>
+  <button class="tab" data-filter="Filmy" onclick="setFilter('Filmy',this)">Filmy</button>
+  <button class="tab" data-filter="Seriály" onclick="setFilter('Seriály',this)">Seriály</button>
+  <button class="tab" data-filter="Dokumenty" onclick="setFilter('Dokumenty',this)">Dokumenty</button>
+  <button class="tab" data-filter="Oblíbené" onclick="setFilter('Oblíbené',this)">♥ Oblíbené</button>
  </div>
+
+ <div id="catalog">
+  <div class="section-head">
+   <h2 id="listTitle">Bezplatné zdroje</h2>
+   <small id="count"></small>
+  </div>
+  <div class="grid" id="cards"></div>
+ </div>
+
+ <div class="notice">
+  <strong style="color:var(--gold)">O FILM+</strong><br>
+  FILM+ propojuje dostupné zdroje filmů a seriálů. Nabídka, registrace a dostupnost přehrávání se řídí podmínkami jednotlivých služeb. Bezplatný přístup neznamená, že je zdarma každý titul.
+ </div>
+
+ <footer>FILM+ © 2026 · YOUR CINEMA. YOUR WORLD.</footer>
 </main>
-<footer>FILM+ · Tvoje rodinné kino</footer>
+
+<nav>
+ <button class="selected" onclick="goHome(this)"><strong>⌂</strong>Domů</button>
+ <button onclick="focusSearch(this)"><strong>⌕</strong>Hledat</button>
+ <button onclick="showFavorites(this)"><strong>♡</strong>Oblíbené</button>
+</nav>
+
 <script>
-function openService(){
- const player=document.getElementById('player');
- const frame=document.getElementById('service');
- player.style.display='block';
- frame.src='https://prehraj.to';
- player.scrollIntoView({behavior:'smooth'});
+const sources=[
+ {
+ name:"iVysílání ČT",type:"Filmy",symbol:"📺",
+ description:"České filmy, seriály, dokumenty a pořady.",
+ url:"https://www.ceskatelevize.cz/ivysilani/",
+ tag:"ČESKÁ TVORBA"
+ },
+ {
+ name:"Plex",type:"Filmy",symbol:"🎬",
+ description:"Bezplatné filmy a seriály. Nabídka závisí na regionu.",
+ url:"https://watch.plex.tv/",
+ tag:"ZAHRANIČNÍ KINO"
+ },
+ {
+ name:"Stream.cz",type:"Seriály",symbol:"▶",
+ description:"České pořady, seriály a vlastní tvorba.",
+ url:"https://www.stream.cz/",
+ tag:"ČESKÝ OBSAH"
+ },
+ {
+ name:"Prima+",type:"Seriály",symbol:"✨",
+ description:"Bezplatná část nabídky po případné registraci.",
+ url:"https://www.iprima.cz/",
+ tag:"ČESKÉ SERIÁLY"
+ },
+ {
+ name:"Internet Archive",type:"Filmy",symbol:"🏛️",
+ description:"Archiv filmů a historických audiovizuálních děl. Ověřuj práva u jednotlivých titulů.",
+ url:"https://archive.org/details/movies",
+ tag:"FILMOVÝ ARCHIV"
+ },
+ {
+ name:"YouTube – filmy zdarma",type:"Dokumenty",symbol:"▶️",
+ description:"Oficiální kanály a legálně zveřejněné filmy či dokumenty.",
+ url:"https://www.youtube.com/",
+ tag:"VOLNĚ DOSTUPNÉ"
+ }
+];
+
+let filter="all";
+let favorites=JSON.parse(localStorage.getItem("filmplus-favorites")||"[]");
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ let items=sources.filter(s=>{
+  const matchFilter=filter==="all"||s.type===filter||
+   (filter==="Oblíbené"&&favorites.includes(s.name));
+  const matchQuery=(s.name+" "+s.description+" "+s.tag+" "+s.type).toLowerCase().includes(query);
+  return matchFilter&&matchQuery;
+ });
+ document.getElementById("listTitle").textContent=
+  filter==="Oblíbené"?"Tvoje oblíbené":filter==="all"?"Bezplatné zdroje":filter;
+ document.getElementById("count").textContent=items.length+" zdrojů";
+ document.getElementById("cards").innerHTML=items.length?items.map(s=>`
+  <article class="card">
+   <div class="art">
+    <div class="tag">${s.tag}</div>
+    <div class="symbol">${s.symbol}</div>
+    <button class="favorite" onclick="toggleFavorite('${s.name}')">
+     ${favorites.includes(s.name)?"♥":"♡"}
+    </button>
+   </div>
+   <div class="card-content">
+    <h3>${s.name}</h3>
+    <p>${s.description}</p>
+    <a href="${s.url}" target="_blank" rel="noopener">OTEVŘÍT ZDROJ ↗</a>
+   </div>
+  </article>`).join(""):'<div class="empty">Nic jsme nenašli. Zkus jiné hledání.</div>';
 }
+function setFilter(value,button){
+ filter=value;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+function toggleFavorite(name){
+ favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+ localStorage.setItem("filmplus-favorites",JSON.stringify(favorites));
+ render();
+}
+function goHome(button){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+ filter="all";
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="all"));
+ document.getElementById("search").value="";
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function focusSearch(button){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+ document.getElementById("search").focus();
+ document.getElementById("search").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function showFavorites(button){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+ filter="Oblíbené";
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="Oblíbené"));
+ render();
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+}
+render();
 </script>
 </body>
 </html>
